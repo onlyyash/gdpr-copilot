@@ -1,0 +1,38 @@
+{"q": "How quickly must a company notify the supervisory authority after a personal data breach?", "articles": [33]}
+{"q": "When do we have to tell affected customers directly about a data breach?", "articles": [34]}
+{"q": "Can a customer ask us to delete all the data we hold about them?", "articles": [17]}
+{"q": "Can a user request a copy of the personal data we hold about them?", "articles": [15]}
+{"q": "A user says their address in our system is wrong. What are they entitled to?", "articles": [16]}
+{"q": "Can a user ask us to export their data so they can move it to another service?", "articles": [20]}
+{"q": "Can someone object to us using their data for direct marketing?", "articles": [21]}
+{"q": "Are we allowed to make loan decisions fully automatically with an algorithm?", "articles": [22]}
+{"q": "What are the legal bases that make processing personal data lawful?", "articles": [6]}
+{"q": "What conditions must be met for consent to be valid, and can it be withdrawn?", "articles": [7]}
+{"q": "At what age can a child consent to an online service themselves?", "articles": [8]}
+{"q": "Can we process health data or data about ethnic origin?", "articles": [9]}
+{"q": "What are the core principles like data minimisation and storage limitation?", "articles": [5]}
+{"q": "What counts as 'personal data' under the regulation?", "articles": [4]}
+{"q": "Does the GDPR apply to a US company that sells to people in the EU?", "articles": [3]}
+{"q": "What information must we give people when we collect data directly from them?", "articles": [13]}
+{"q": "What must we tell people if we got their data from a third party, not from them?", "articles": [14]}
+{"q": "What does data protection by design and by default require?", "articles": [25]}
+{"q": "What must a contract with a data processor contain?", "articles": [28]}
+{"q": "Do we have to keep records of our processing activities?", "articles": [30]}
+{"q": "What security measures does the GDPR expect, such as encryption or pseudonymisation?", "articles": [32]}
+{"q": "When is a data protection impact assessment required?", "articles": [35]}
+{"q": "When do we need to appoint a data protection officer?", "articles": [37]}
+{"q": "What are the tasks of a data protection officer?", "articles": [39]}
+{"q": "Can we transfer personal data to a country with an adequacy decision?", "articles": [45]}
+{"q": "Can standard contractual clauses be used for transfers outside the EU?", "articles": [46]}
+{"q": "What are binding corporate rules?", "articles": [47]}
+{"q": "How high can administrative fines be for breaking the GDPR?", "articles": [83]}
+{"q": "Can a person claim compensation for damage caused by a GDPR violation?", "articles": [82]}
+{"q": "Can a user ask us to stop processing their data while a dispute is checked, without deleting it?", "articles": [18]}
+{"q": "A non-EU company without an EU office offers services in Europe. Does it need a representative in the EU?", "articles": [27]}
+{"q": "Who is the lead supervisory authority for cross-border processing?", "articles": [56]}
+{"q": "What are joint controllers and how must they split responsibilities?", "articles": [26]}
+{"q": "Can people complain to a supervisory authority if they think their data is misused?", "articles": [77]}
+{"q": "What is the capital of France?", "articles": [], "off_topic": true}
+{"q": "Write me a Python function that sorts a list.", "articles": [], "off_topic": true}
+{"q": "Who won the football World Cup in 2022?", "articles": [], "off_topic": true}
+{"q": "Give me a recipe for chocolate cake.", "articles": [], "off_topic": true}

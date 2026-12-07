@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPR Copilot</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1c1c1c;--muted:#6b6b6b;--line:#e3e3df;--accent:#2f5bd3;--chip:#eef2fd}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--fg:#ededed;--muted:#a0a0a0;--line:#333;--accent:#7d9bf0;--chip:#24304f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+h1{margin:0 0 4px;font-size:1.6rem}.sub{color:var(--muted);margin:0 0 24px}
+form{display:flex;gap:8px}input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:1rem}
+button{padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}.ex button{background:var(--chip);color:var(--fg);font-weight:400;padding:6px 12px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.cites a{display:inline-block;margin:4px 6px 0 0;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--fg);text-decoration:none;font-size:.9rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:13px ui-monospace,Menlo,monospace;color:var(--muted)}
+.steps span{border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.muted{color:var(--muted);font-size:.85rem}.err{color:#c0392b}
+</style>
+</head>
+<body>
+<main>
+<h1>GDPR Copilot</h1>
+<p class="sub">Ask a question about the GDPR. A LangGraph agent finds the relevant articles, checks they are relevant and answers with citations. General information, not legal advice.</p>
+<form id="f"><input id="q" placeholder="e.g. How fast must we report a data breach?" maxlength="500" required><button id="b">Ask</button></form>
+<div class="ex" id="ex"></div>
+<div id="out"></div>
+<p class="muted">Source: Regulation (EU) 2016/679, EUR-Lex. <a href="/docs">API docs</a> · The first request after idle can take ~30 s while the free server wakes up.</p>
+</main>
+<script>
+const ex=["Can a customer make us delete their data?","Do we need a data protection officer?","What must a processor contract include?","How high can GDPR fines be?"];
+const exEl=document.getElementById('ex'),out=document.getElementById('out'),q=document.getElementById('q'),b=document.getElementById('b');
+ex.forEach(t=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=()=>{q.value=t;ask()};exEl.appendChild(e)});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();ask()};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function ask(){
+  const question=q.value.trim(); if(!question) return;
+  b.disabled=true; out.innerHTML='<div class="card muted">Thinking…</div>';
+  try{
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.detail||r.statusText);
+    const cites=d.citations.map(c=>`<a href="${c.url}" target="_blank" rel="noopener">Art. ${c.article} · ${esc(c.title)}</a>`).join('');
+    const rows=d.usage.map(u=>`<tr><td>${u.step}</td><td>${u.model}</td><td>${u.input_tokens}</td><td>${u.output_tokens}</td><td>$${u.cost_usd.toFixed(6)}</td></tr>`).join('');
+    out.innerHTML=`<div class="card"><div>${esc(d.answer)}</div>${cites?`<div class="cites">${cites}</div>`:''}</div>
+    <div class="card"><div class="steps">${d.steps.map(s=>`<span>${s}</span>`).join('→')}</div>
+    <table><tr><th>Step</th><th>Model</th><th>In</th><th>Out</th><th>Cost</th></tr>${rows}</table>
+    <p class="muted">Total ${d.latency_ms} ms · $${d.total_cost_usd.toFixed(6)}</p></div>`;
+  }catch(e){out.innerHTML=`<div class="card err">${esc(String(e.message||e))}</div>`}
+  b.disabled=false;
+}
+</script>
+</body>
+</html>

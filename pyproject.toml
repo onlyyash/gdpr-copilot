@@ -1,0 +1,48 @@
+[project]
+name = "gdpr-copilot"
+version = "0.1.0"
+description = "Agentic RAG over the GDPR with LangGraph: routing, hybrid search (Qdrant + BM25), relevance grading, query rewriting, citation checks and cost-aware evals"
+readme = "README.md"
+authors = [
+    { name = "onlyyash", email = "158561339+onlyyash@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "langchain-core>=1.9.2",
+    "langchain-google-genai>=4.5.4",
+    "langgraph>=1.2.25",
+    "numpy>=2.5.5",
+    "pydantic-settings>=2.16.4",
+    "qdrant-client>=1.20.0",
+    "rank-bm25>=0.2.2",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

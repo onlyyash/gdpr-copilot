@@ -1,0 +1,10 @@
+# One-click deploy on Render: New > Blueprint > pick this repo, then paste GOOGLE_API_KEY.
+services:
+  - type: web
+    name: gdpr-copilot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
