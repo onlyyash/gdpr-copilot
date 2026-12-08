@@ -11,7 +11,6 @@ import json
 import statistics
 import sys
 import time
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -27,15 +26,30 @@ HERE = Path(__file__).parent
 
 
 class CachedEmbedder:
+    """Caches query embeddings on disk and waits out free-tier rate limits."""
+
+    path = HERE / ".embedding_cache.json"
+
     def __init__(self, inner: Any) -> None:
-        self._embed = lru_cache(maxsize=None)(lambda q: tuple(inner.embed_query(q)))
+        self.inner = inner
+        self.cache: dict[str, list[float]] = json.loads(self.path.read_text()) if self.path.exists() else {}
 
     def embed_query(self, text: str) -> list[float]:
-        return list(self._embed(text))
+        if text not in self.cache:
+            for attempt in range(4):
+                try:
+                    self.cache[text] = self.inner.embed_query(text)
+                    break
+                except Exception:
+                    if attempt == 3:
+                        raise
+                    time.sleep(60)
+            self.path.write_text(json.dumps(self.cache))
+        return self.cache[text]
 
 
-def load_questions() -> list[dict[str, Any]]:
-    with (HERE / "questions.jsonl").open() as f:
+def load_questions(name: str = "questions.jsonl") -> list[dict[str, Any]]:
+    with (HERE / name).open() as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
@@ -69,7 +83,7 @@ def run_one(graph: Any, q: str) -> tuple[dict[str, Any], float]:
 
 def eval_pipeline(settings: Settings, embedder: CachedEmbedder, qs: list[dict[str, Any]]) -> dict:
     chunks, vectors = load_chunks(settings.chunks_path), np.load(settings.vectors_path)
-    retriever = HybridRetriever(chunks, vectors, embedder, mode="hybrid")
+    retriever = HybridRetriever(chunks, vectors, embedder, mode=settings.retrieval_mode)  # type: ignore[arg-type]
     out: dict[str, Any] = {}
     for name, agentic in (("naive", False), ("agentic", True)):
         graph = make_graph(settings, retriever=retriever, agentic=agentic)
@@ -117,7 +131,8 @@ def write_report(settings: Settings, retrieval: dict, pipeline: dict | None, n: 
         "",
         f"{n} questions ({n - 4} GDPR questions with a known correct article, 4 off-topic). "
         f"Models: router/grader `{settings.router_model}`, answer `{settings.answer_model}`. "
-        f"top_k = {settings.top_k}.",
+        f"top_k = {settings.top_k}. A second retrieval set (`hard.jsonl`, 12 questions) uses "
+        "article numbers, abbreviations (DPIA, SCCs) and informal wording.",
         "",
         "## Retrieval",
         "",
@@ -161,6 +176,12 @@ def main() -> None:
     qs = load_questions()
     embedder = CachedEmbedder(make_embedder(settings))
     retrieval = eval_retrieval(settings, embedder, [q for q in qs if not q.get("off_topic")])
+    print("hard set (article numbers, abbreviations, slang):")
+    hard = eval_retrieval(settings, embedder, load_questions("hard.jsonl"))
+    retrieval = {
+        **{f"{k} (base)": v for k, v in retrieval.items()},
+        **{f"{k} (hard)": v for k, v in hard.items()},
+    }
     pipeline = None if args.skip_e2e else eval_pipeline(settings, embedder, qs)
     write_report(settings, retrieval, pipeline, len(qs))
 

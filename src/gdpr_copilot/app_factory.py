@@ -13,12 +13,12 @@ from gdpr_copilot.llm import GeminiLLM
 from gdpr_copilot.retriever import HybridRetriever, Mode
 
 
-def make_retriever(settings: Settings, mode: Mode = "hybrid") -> HybridRetriever:
+def make_retriever(settings: Settings, mode: Mode | None = None) -> HybridRetriever:
     return HybridRetriever(
         load_chunks(settings.chunks_path),
         np.load(settings.vectors_path),
         make_embedder(settings),
-        mode=mode,
+        mode=mode or settings.retrieval_mode,  # type: ignore[arg-type]
     )
 
 

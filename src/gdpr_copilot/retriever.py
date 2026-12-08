@@ -1,4 +1,8 @@
-"""Hybrid retrieval: Qdrant vector search + BM25 keyword search, fused with RRF."""
+"""Retrieval over GDPR chunks: Qdrant vector search, BM25, or both fused with RRF.
+
+Evals showed Gemini embeddings alone rank best on this corpus (see evals/results.md),
+so "vector" is the default; explicit article references ("Art. 28") are always pinned first.
+"""
 
 from __future__ import annotations
 
@@ -16,6 +20,7 @@ from gdpr_copilot.ingest import Chunk
 
 Mode = Literal["hybrid", "vector", "bm25"]
 TOKEN = re.compile(r"[a-z0-9]+")
+ARTICLE_REF = re.compile(r"\b(?:article|art\.?)\s*(\d{1,2})\b", re.I)
 COLLECTION = "gdpr"
 
 
@@ -48,7 +53,7 @@ class HybridRetriever:
         chunks: list[Chunk],
         vectors: np.ndarray,
         embedder: Embedder,
-        mode: Mode = "hybrid",
+        mode: Mode = "vector",
         candidates: int = 20,
     ) -> None:
         if len(chunks) != len(vectors):
@@ -79,6 +84,11 @@ class HybridRetriever:
         scores = self.bm25.get_scores(tokenize(query))
         return [int(i) for i in np.argsort(scores)[::-1][: self.candidates]]
 
+    def _article_refs(self, query: str) -> list[int]:
+        """Chunks of articles named explicitly in the query, e.g. 'Article 28(3)'."""
+        wanted = [int(n) for n in ARTICLE_REF.findall(query)]
+        return [i for n in wanted for i, c in enumerate(self.chunks) if c.article == n]
+
     def search(self, query: str, k: int) -> list[Hit]:
         rankings: list[list[int]] = []
         if self.mode in ("hybrid", "vector"):
@@ -86,5 +96,7 @@ class HybridRetriever:
         if self.mode in ("hybrid", "bm25"):
             rankings.append(self._bm25_ranking(query))
         fused = rrf(rankings)
-        best = sorted(fused, key=lambda i: fused[i], reverse=True)[:k]
-        return [Hit(self.chunks[i], fused[i]) for i in best]
+        ranked = sorted(fused, key=lambda i: fused[i], reverse=True)
+        pinned = self._article_refs(query)
+        best = (pinned + [i for i in ranked if i not in pinned])[:k]
+        return [Hit(self.chunks[i], fused.get(i, 1.0)) for i in best]

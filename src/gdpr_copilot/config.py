@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 768
 
+    retrieval_mode: str = "vector"  # "vector" | "hybrid" | "bm25", chosen from evals
     top_k: int = 6
     max_rewrites: int = 1
     max_regenerations: int = 1

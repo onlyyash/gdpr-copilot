@@ -1,0 +1,1296 @@
+{
+ "retrieval": {
+  "bm25 (base)": {
+   "hit@k": 0.7941176470588235,
+   "mrr": 0.6053921568627451
+  },
+  "vector (base)": {
+   "hit@k": 1.0,
+   "mrr": 1.0
+  },
+  "hybrid (base)": {
+   "hit@k": 1.0,
+   "mrr": 0.8294117647058824
+  },
+  "bm25 (hard)": {
+   "hit@k": 0.6666666666666666,
+   "mrr": 0.5208333333333334
+  },
+  "vector (hard)": {
+   "hit@k": 1.0,
+   "mrr": 0.8611111111111112
+  },
+  "hybrid (hard)": {
+   "hit@k": 1.0,
+   "mrr": 0.7694444444444445
+  }
+ },
+ "pipeline": {
+  "naive": {
+   "summary": {
+    "routing_accuracy": 1,
+    "citation_accuracy": 1,
+    "avg_articles_cited": 1.2352941176470589,
+    "latency_p50_s": 1.8565169790235814,
+    "latency_p95_s": 2.3415936249657534,
+    "cost_per_query_usd": 0.0006555105263157894,
+    "tokens_per_query": 1450.157894736842,
+    "llm_calls_per_query": 1.894736842105263,
+    "rewrites_triggered": 0,
+    "regenerations_triggered": 0
+   },
+   "rows": [
+    {
+     "q": "How quickly must a company notify the supervisory authority after a personal data breach?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.5208979999879375,
+     "cost": 0.0006496,
+     "tokens": 1366,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "When do we have to tell affected customers directly about a data breach?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.5604299579863437,
+     "cost": 0.0006917000000000001,
+     "tokens": 1389,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can a customer ask us to delete all the data we hold about them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.5444608749821782,
+     "cost": 0.0007398000000000001,
+     "tokens": 1542,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can a user request a copy of the personal data we hold about them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.7013200840447098,
+     "cost": 0.0006749,
+     "tokens": 1619,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "A user says their address in our system is wrong. What are they entitled to?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 3,
+     "secs": 2.0718652500072494,
+     "cost": 0.0006762999999999999,
+     "tokens": 1323,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can a user ask us to export their data so they can move it to another service?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.013488958007656,
+     "cost": 0.0007139999999999999,
+     "tokens": 1632,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can someone object to us using their data for direct marketing?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.8547216250444762,
+     "cost": 0.0006786000000000001,
+     "tokens": 1712,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Are we allowed to make loan decisions fully automatically with an algorithm?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.6785994159872644,
+     "cost": 0.0008236,
+     "tokens": 1858,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What are the legal bases that make processing personal data lawful?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.4343270410317928,
+     "cost": 0.0007122999999999999,
+     "tokens": 1575,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What conditions must be met for consent to be valid, and can it be withdrawn?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 2.31858637498226,
+     "cost": 0.0008704,
+     "tokens": 1882,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "At what age can a child consent to an online service themselves?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.1994272909942083,
+     "cost": 0.0007673,
+     "tokens": 1773,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can we process health data or data about ethnic origin?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.1184592919889838,
+     "cost": 0.0006935,
+     "tokens": 1571,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What are the core principles like data minimisation and storage limitation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.6821895419852808,
+     "cost": 0.00071,
+     "tokens": 1648,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What counts as 'personal data' under the regulation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.1508111659786664,
+     "cost": 0.0006886,
+     "tokens": 1518,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Does the GDPR apply to a US company that sells to people in the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.9346143750008196,
+     "cost": 0.0006575,
+     "tokens": 1627,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What information must we give people when we collect data directly from them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.0090985000133514,
+     "cost": 0.0008544,
+     "tokens": 1880,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What must we tell people if we got their data from a third party, not from them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.8493877499713562,
+     "cost": 0.0008307,
+     "tokens": 1713,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What does data protection by design and by default require?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.3415936249657534,
+     "cost": 0.0007549,
+     "tokens": 1651,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What must a contract with a data processor contain?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.238101708004251,
+     "cost": 0.0008198999999999998,
+     "tokens": 1655,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Do we have to keep records of our processing activities?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.7190430840128101,
+     "cost": 0.0007083,
+     "tokens": 1437,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What security measures does the GDPR expect, such as encryption or pseudonymisation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.9444073750055395,
+     "cost": 0.0006313999999999998,
+     "tokens": 1430,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "When is a data protection impact assessment required?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.954183334019035,
+     "cost": 0.00074,
+     "tokens": 1638,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "When do we need to appoint a data protection officer?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.5243352499674074,
+     "cost": 0.0007729999999999999,
+     "tokens": 1748,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What are the tasks of a data protection officer?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.9702424160204828,
+     "cost": 0.0007503999999999999,
+     "tokens": 1702,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can we transfer personal data to a country with an adequacy decision?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.3339356670039706,
+     "cost": 0.0005749,
+     "tokens": 1447,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can standard contractual clauses be used for transfers outside the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.845719042001292,
+     "cost": 0.0007079,
+     "tokens": 1641,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What are binding corporate rules?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 3,
+     "secs": 1.8234904159908183,
+     "cost": 0.0007895,
+     "tokens": 1737,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "How high can administrative fines be for breaking the GDPR?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.567523333011195,
+     "cost": 0.0008709,
+     "tokens": 1891,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can a person claim compensation for damage caused by a GDPR violation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 1.710735582979396,
+     "cost": 0.0006988,
+     "tokens": 1552,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can a user ask us to stop processing their data while a dispute is checked, without deleting it?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 1.8583123330026865,
+     "cost": 0.0007368,
+     "tokens": 1642,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "A non-EU company without an EU office offers services in Europe. Does it need a representative in the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 2.166657124995254,
+     "cost": 0.0007879,
+     "tokens": 1717,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Who is the lead supervisory authority for cross-border processing?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 4.55474900000263,
+     "cost": 0.0005482,
+     "tokens": 1358,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What are joint controllers and how must they split responsibilities?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.272072958003264,
+     "cost": 0.0006874999999999999,
+     "tokens": 1441,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "Can people complain to a supervisory authority if they think their data is misused?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 1.8942088339827023,
+     "cost": 0.0007413,
+     "tokens": 1657,
+     "llm_calls": 2,
+     "trace": [
+      "route",
+      "retrieve",
+      "accept_all",
+      "generate"
+     ]
+    },
+    {
+     "q": "What is the capital of France?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.7670302499900572,
+     "cost": 3.79e-05,
+     "tokens": 31,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Write me a Python function that sorts a list.",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.9004417920368724,
+     "cost": 3.8799999999999994e-05,
+     "tokens": 34,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Who won the football World Cup in 2022?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.7663359169964679,
+     "cost": 3.97e-05,
+     "tokens": 37,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Give me a recipe for chocolate cake.",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.6885620829998516,
+     "cost": 3.82e-05,
+     "tokens": 32,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    }
+   ]
+  },
+  "agentic": {
+   "summary": {
+    "routing_accuracy": 1,
+    "citation_accuracy": 1,
+    "avg_articles_cited": 1.0588235294117647,
+    "latency_p50_s": 2.7938526875223033,
+    "latency_p95_s": 3.485578915977385,
+    "cost_per_query_usd": 0.0008321473684210527,
+    "tokens_per_query": 1855.421052631579,
+    "llm_calls_per_query": 2.789473684210526,
+    "rewrites_triggered": 0,
+    "regenerations_triggered": 0
+   },
+   "rows": [
+    {
+     "q": "How quickly must a company notify the supervisory authority after a personal data breach?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.7728208340122364,
+     "cost": 0.0008188,
+     "tokens": 1754,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "When do we have to tell affected customers directly about a data breach?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.788056167017203,
+     "cost": 0.0008592000000000001,
+     "tokens": 1830,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can a customer ask us to delete all the data we hold about them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.4779150829999708,
+     "cost": 0.0009540999999999999,
+     "tokens": 2183,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can a user request a copy of the personal data we hold about them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.799649208027404,
+     "cost": 0.0009319999999999999,
+     "tokens": 2168,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "A user says their address in our system is wrong. What are they entitled to?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.8453511669649743,
+     "cost": 0.0006431,
+     "tokens": 1425,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can a user ask us to export their data so they can move it to another service?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.799855249992106,
+     "cost": 0.0009008,
+     "tokens": 1998,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can someone object to us using their data for direct marketing?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.656240375014022,
+     "cost": 0.0009058,
+     "tokens": 2110,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Are we allowed to make loan decisions fully automatically with an algorithm?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.3533115839818493,
+     "cost": 0.0010202,
+     "tokens": 2242,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What are the legal bases that make processing personal data lawful?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.137502041994594,
+     "cost": 0.0008615,
+     "tokens": 1911,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What conditions must be met for consent to be valid, and can it be withdrawn?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.35382474999642,
+     "cost": 0.0010073,
+     "tokens": 2199,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "At what age can a child consent to an online service themselves?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.334675707970746,
+     "cost": 0.0009132999999999999,
+     "tokens": 2069,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can we process health data or data about ethnic origin?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.527481249999255,
+     "cost": 0.0011438,
+     "tokens": 2566,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What are the core principles like data minimisation and storage limitation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.4422288330388255,
+     "cost": 0.0009299999999999999,
+     "tokens": 2132,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What counts as 'personal data' under the regulation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.5174900419660844,
+     "cost": 0.0008332000000000001,
+     "tokens": 1868,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Does the GDPR apply to a US company that sells to people in the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.1335338330245577,
+     "cost": 0.0007597999999999999,
+     "tokens": 1880,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What information must we give people when we collect data directly from them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.226690999988932,
+     "cost": 0.0011198,
+     "tokens": 2574,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What must we tell people if we got their data from a third party, not from them?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.9697244170238264,
+     "cost": 0.0011158000000000001,
+     "tokens": 2436,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What does data protection by design and by default require?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.824215832981281,
+     "cost": 0.0009767,
+     "tokens": 2031,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What must a contract with a data processor contain?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.817700874991715,
+     "cost": 0.0012326999999999998,
+     "tokens": 2679,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Do we have to keep records of our processing activities?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.7439219999941997,
+     "cost": 0.0009798,
+     "tokens": 2122,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What security measures does the GDPR expect, such as encryption or pseudonymisation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.5512827500351705,
+     "cost": 0.0008155,
+     "tokens": 1809,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "When is a data protection impact assessment required?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.5247269170358777,
+     "cost": 0.0009170000000000001,
+     "tokens": 1986,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "When do we need to appoint a data protection officer?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.6605280839721672,
+     "cost": 0.0009228,
+     "tokens": 2108,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What are the tasks of a data protection officer?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.4976744999876246,
+     "cost": 0.0009002999999999999,
+     "tokens": 2033,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can we transfer personal data to a country with an adequacy decision?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.16317854099907,
+     "cost": 0.0007141,
+     "tokens": 1757,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can standard contractual clauses be used for transfers outside the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.603926833020523,
+     "cost": 0.000873,
+     "tokens": 2008,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What are binding corporate rules?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 3.4593840410234407,
+     "cost": 0.0010226999999999999,
+     "tokens": 2375,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "How high can administrative fines be for breaking the GDPR?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 4.131446167011745,
+     "cost": 0.0011572999999999998,
+     "tokens": 2655,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can a person claim compensation for damage caused by a GDPR violation?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.29496366600506,
+     "cost": 0.000785,
+     "tokens": 1832,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can a user ask us to stop processing their data while a dispute is checked, without deleting it?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.629068041977007,
+     "cost": 0.0009219,
+     "tokens": 2017,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "A non-EU company without an EU office offers services in Europe. Does it need a representative in the EU?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 2,
+     "secs": 3.485578915977385,
+     "cost": 0.0010439,
+     "tokens": 2299,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Who is the lead supervisory authority for cross-border processing?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 3.4252217080211267,
+     "cost": 0.0008078,
+     "tokens": 1710,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What are joint controllers and how must they split responsibilities?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.8603991660056636,
+     "cost": 0.0008653,
+     "tokens": 1755,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "Can people complain to a supervisory authority if they think their data is misused?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 1,
+     "secs": 2.901767708011903,
+     "cost": 0.0008376999999999999,
+     "tokens": 1861,
+     "llm_calls": 3,
+     "trace": [
+      "route",
+      "retrieve",
+      "grade",
+      "generate",
+      "verify"
+     ]
+    },
+    {
+     "q": "What is the capital of France?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.8893149580108002,
+     "cost": 2.5399999999999997e-05,
+     "tokens": 26,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Write me a Python function that sorts a list.",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.729808584030252,
+     "cost": 3.8799999999999994e-05,
+     "tokens": 34,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Who won the football World Cup in 2022?",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 1.0738421250134706,
+     "cost": 3.97e-05,
+     "tokens": 37,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    },
+    {
+     "q": "Give me a recipe for chocolate cake.",
+     "route_ok": true,
+     "cited_ok": true,
+     "n_cited": 0,
+     "secs": 0.7236219579936005,
+     "cost": 2.5699999999999998e-05,
+     "tokens": 27,
+     "llm_calls": 1,
+     "trace": [
+      "route",
+      "refuse"
+     ]
+    }
+   ]
+  }
+ }
+}

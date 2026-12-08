@@ -56,3 +56,8 @@ def test_mismatched_inputs_rejected() -> None:
 
 def test_tokenize() -> None:
     assert tokenize("Art. 17: Right-to-erasure!") == ["art", "17", "right", "to", "erasure"]
+
+
+def test_explicit_article_reference_is_pinned_first() -> None:
+    hits = make("vector").search("What does Article 37(1) say about a data breach?", k=2)
+    assert hits[0].chunk.article == 37
